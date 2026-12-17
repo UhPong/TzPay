@@ -1,28 +1,28 @@
-# TzPay & GRAND ROYALE
+# TzPay
 
-Windows x64 本地演练工具。仅使用虚拟积分，不连接银行，不涉及真实支付、提现或真钱投注。请使用虚构资料和专用密码，切勿输入真实卡号或安全码。
+**Windows 本地支付开发与联调工具**
 
-## 下载 v1.0
+[下载 TzPay v1.0](https://github.com/UhPong/TzPay/releases/download/v1.0/TzPay-v1.0-Windows.zip)　·　[发行说明与校验值](https://github.com/UhPong/TzPay/releases/latest)　·　[商家接入指南](INTEGRATION.md)　·　[反馈问题](https://github.com/UhPong/TzPay/issues)
 
-[查看正式发行版与 SHA-256 校验清单](https://github.com/UhPong/TzPay/releases/tag/v1.0)
+TzPay 帮助开发者在本机测试从创建订单、跳转收银台到订单回查和退款的完整流程。关掉收银台后，商家后端仍可通过 Webhook 收到结果。
 
-| 发行包 | 用途 | 运行程序 |
-| --- | --- | --- |
-| [TzPay Suite](https://github.com/UhPong/TzPay/releases/download/v1.0/TzPay-Suite-v1.0-Windows.zip) | 同时体验支付和游戏，支持一键启动 | TzPaySuite.exe |
-| [TzPay](https://github.com/UhPong/TzPay/releases/download/v1.0/TzPay-v1.0-Windows.zip) | 独立支付演练、账户和商家管理 | TzPay.exe |
-| [Grand Royale](https://github.com/UhPong/TzPay/releases/download/v1.0/GrandRoyale-v1.0-Windows.zip) | 独立游戏及虚拟账本 | GrandRoyale.exe |
+## 快速开始
 
-只需选择一份 ZIP。GitHub 自动生成的 Source code 归档只包含说明文档。
+1. 下载 Windows x64 免安装包，完整解压到可写目录，双击 `TzPay.exe`。
+2. 在[账户中心](http://127.0.0.1:8790/)创建本地账户。首个账户拥有管理员权限。
+3. 通过托盘菜单打开示例商家，创建第一笔测试订单。在交易记录中查看状态、流水和退款结果。
 
-## 使用
+## 开发与联调
 
-1. 将 ZIP 完整解压到可写目录。程序附带运行时，无需安装 Node.js。自有启动器未进行 Windows 代码签名。可用 PowerShell 的 `Get-FileHash 文件名.zip -Algorithm SHA256` 核对下载。
-2. 双击上表对应的程序。服务只监听本机，请保持 8790–8793 端口可用。第一次注册的 TzPay 用户为本机管理员。
-3. 独立游戏无需启动 TzPay。需要联动时，先在 TzPay 托盘菜单添加开始菜单快捷方式，即可从游戏托盘启动支付服务。
-4. 关闭浏览器或合并启动器后，服务仍会运行。右键对应托盘图标即可分别退出。
+| 功能 | 用途 |
+| --- | --- |
+| 收银台 | 测试余额、信用卡演练、余额不足、拒付和取消 |
+| 商家管理 | 注册本地应用，生成 API 和 Webhook 密钥，暂停或恢复接单 |
+| 订单接口 | 按业务订单号创建、查询和全额退款，同号重试可避免重复下单 |
+| 异步通知 | 验证支付和退款事件，查询投递结果，测试失败补发 |
 
-支付数据保存在当前 Windows 用户的 `%LOCALAPPDATA%\TzPay\v1`，独立版与合并版共用。游戏账本保存在浏览器本地，清除站点数据会清除积分记录。
+## 运行与数据
 
-## 反馈
+程序自带运行时，使用本机端口 8790–8792。右键托盘图标可添加开始菜单快捷方式或停止服务。账户数据位于 `%LOCALAPPDATA%\TzPay\v1`。请保护此目录，反馈问题时不要上传数据库或密钥。
 
-[提交问题](https://github.com/UhPong/TzPay/issues)。请提供 Windows 版本、发行包名称和复现步骤。请勿上传密码、密钥、银行卡信息或本机数据库。
+仅限本机开发演练。所有余额均为虚拟数据，不连接银行，不产生真实扣款。请勿输入真实卡片资料。启动器未进行 Windows 代码签名，下载后可使用 `Get-FileHash .\TzPay-v1.0-Windows.zip -Algorithm SHA256` 核对发行页校验值。
